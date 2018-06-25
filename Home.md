@@ -2,6 +2,9 @@
 
 Here is the breakdown of topics, by course.  Note that this is not a hard-and-fast breakdown; there are some semesters in which I may choose to incorporate some CS1 topics into CS0 or CS2, or introduce some CS2 topics into CS1.
 
+[Guiding principles](Guiding-principles)
+[References](References)
+
 ## CS0 (Csci 1101 at Normandale)
 * Variables and Types
 * Selection
@@ -20,13 +23,14 @@ Here is the breakdown of topics, by course.  Note that this is not a hard-and-fa
 * * rotate left
 * * rotate right
 * * swap
-* * selection sort
-* * insertion sort
 * Half-open ranges
 * Preconditions and exceptions
 * Postconditions and testing
 * Invariants
 * * Upper/lower bound (binary search)
+* Simple sorts
+* * selection sort
+* * insertion sort
 * Abstract Data Types and APIs
 * * Encapsulation
 * * Data Hiding
@@ -50,9 +54,10 @@ Here is the breakdown of topics, by course.  Note that this is not a hard-and-fa
 * * Symbol tables
 ## CS2 (CSci 2002 at Normandale)
 * Algorithm complexity
+* * TwoSum, ThreeSum
+* * Basic algorithms
+* * Other common patterns
 * Sorting
-* * Selection sort
-* * Insertion sort
 * * Mergesort
 * * Quicksort
 * * Heaps
