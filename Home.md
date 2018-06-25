@@ -24,7 +24,7 @@ Here is the breakdown of topics, by course.  Note that this is not a hard-and-fa
 * * rotate left
 * * rotate right
 * * swap
-* Half-open ranges
+* [Half-open ranges](Half-open-ranges)
 * Preconditions and exceptions
 * Postconditions and testing
 * Invariants
