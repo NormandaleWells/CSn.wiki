@@ -12,7 +12,7 @@ Here is the breakdown of topics, by course.  Note that this is not a hard-and-fa
 * Recursion
 
 ## CS1 (CSci 2001 at Normandale)
-* Some basic algorithms
+* [Some basic algorithms](Basic-algorithms)
 * * find (linear search)
 * * count
 * * min element
