@@ -3,6 +3,7 @@
 Here is the breakdown of topics, by course.  Note that this is not a hard-and-fast breakdown; there are some semesters in which I may choose to incorporate some CS1 topics into CS0 or CS2, or introduce some CS2 topics into CS1.
 
 [Guiding principles](Guiding-principles)
+
 [References](References)
 
 ## CS0 (Csci 1101 at Normandale)
