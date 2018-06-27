@@ -30,12 +30,12 @@ Here is the breakdown of topics, by course.  Note that this is not a hard-and-fa
 * Invariants
 * * Upper/lower bound (binary search)
 * Simple sorts
-* * selection sort
-* * insertion sort
+* * Selection sort
+* * Insertion sort
 * Abstract Data Types and APIs
 * * Encapsulation
-* * Data Hiding
-* * Class Invariants
+* * Data hiding
+* * Class invariants
 * Inheritance
 * * Implementation inheritance
 * * Interface inheritance
@@ -55,23 +55,23 @@ Here is the breakdown of topics, by course.  Note that this is not a hard-and-fa
 * * Symbol tables
 ## CS2 (CSci 2002 at Normandale)
 * Algorithm complexity
-* * TwoSum, ThreeSum
+* * TwoSum and ThreeSum
 * * Basic algorithms
 * * Other common patterns
 * Sorting
 * * Mergesort
 * * Quicksort
 * * Heaps
-* * Priority Queues
+* * Priority queues
 * * Heapsort
 * Searching
-* * Separate of data structures from algorithms
 * * Set API
-* * Symbol Table API
+* * Symbol table API
 * * Binary Trees
-* * Balanced Binary Trees
-* * Hash Tables
+* * Balanced binary trees
+* * Hash tables
 * Graphs
+* * Separation of data structures from algorithms
 * * Union-find
 * * Undirected graphs
 * * * API
@@ -87,8 +87,8 @@ Here is the breakdown of topics, by course.  Note that this is not a hard-and-fa
 * * Edge-weighted undirected graphs
 * * * APIs (edge and graph)
 * * * Minimum spanning trees
-* * * Prim's Algorithm
-* * * Kruskal's Algorithm
+* * * Prim's algorithm
+* * * Kruskal's algorithm
 * * Edge-weighted directed graphs
 * * * Shortest path
 * * * Dijkstra's algorithm
