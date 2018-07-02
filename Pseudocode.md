@@ -24,6 +24,10 @@ Multiple words within a variable or function name will be separated by underscor
 
 The usual arithmetic operators are available: `+`, `-`, `/`, `*`, and `%` (where the last indicates a modulus operation).  Integer arithmetic rounds toward `-infinity`.
 
+### Statement blocks
+
+Blocks of statements are delineated by indentation, rather than curly braces, `begin`/`end` statements, or other syntactic elements.
+ 
 ### Conditionals
 
 Conditional statements use the standard `if/elseif/else` keywords.
@@ -47,6 +51,11 @@ Functions are defined similarly to C++ and Java, except that argument types are 
 index find(A, v)
 ```
 it should obvious from the context that `A` is an array, and `v` is an object of the same type stored in the array.
+
+Functions which return nothing simply leave out the return value in the first line of the function, like this:
+```
+swap(A, idx1, idx2)
+```
 
 ### Comments
 
