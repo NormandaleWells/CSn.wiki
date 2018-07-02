@@ -1,5 +1,5 @@
 ## `index find(A, v)`
-`find` searches an array for the first element that matches a given value, and returns its.  `v` must be an object of the same type as those stored in `A`.  If there are multiple occurrences of `v` in `A`, the index of the one with the lowest index is returned.
+`find` searches an array for the first element that matches a given value, and returns its index.  `v` must be an object of the same type as those stored in `A`.  If there are multiple occurrences of `v` in `A`, the index of the one with the lowest index is returned.
 
 Here is the full pseudocode for `find`:
 ```
