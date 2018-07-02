@@ -10,6 +10,7 @@ The algorithms we'll be studying are:
 * rotate right - rotate an array one element to the right
 
 In later sections, we'll add these others:
+* is sorted
 * selection sort
 * insertion sort
 * upper bound
