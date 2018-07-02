@@ -4,6 +4,8 @@ Here is the breakdown of topics, by course.  Note that this is not a hard-and-fa
 
 [Guiding principles](Guiding-principles)
 
+[Pseudocode used here](Pseudocode)
+
 [References](References)
 
 ## CS0 (Csci 1101 at Normandale)
