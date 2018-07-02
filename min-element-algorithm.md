@@ -3,7 +3,7 @@
 
 Here is the full pseudocode for `min_element`:
 ```
-index find(A, v)
+index min_element(A, v)
     if A.length = 0
         return invalid
     index min_index = 0
