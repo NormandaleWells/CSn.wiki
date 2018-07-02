@@ -47,3 +47,7 @@ Functions are defined similarly to C++ and Java, except that argument types are 
 index find(A, v)
 ```
 it should obvious from the context that `A` is an array, and `v` is an object of the same type stored in the array.
+
+### Comments
+
+Comments begin with `//` and extend to the end of the line.
