@@ -37,8 +37,8 @@ process(A, lo, hi)
     if (hi - lo + 1) <= 1
         return
     index mid = lo + (hi - lo) / 2
-    process(A, lo, mid-1)
-    process(A, mid, hi)
+    process(A, lo, mid-1)  // process [lo,mid-1]
+    process(A, mid, hi)    // process [mid,hi]
     // combine results
 ```
 Now consider the same algorithm using half-open ranges:
@@ -49,15 +49,15 @@ process(A, lo, hi)
     if (hi - lo) <= 1
         return
     index mid = lo + (hi - lo) / 2
-    process(A, lo, mid)
-    process(A, mid, hi)
+    process(A, lo, mid)    // process [lo,mid)
+    process(A, mid, hi)    // process [mid,hi)
     // combine results
 ```
 The important difference is that the half-open range code does not have to adjust the ranges by 1 when (1) calculating the length of the range (`hi - lo + 1`), and (2) making the recursive call (`mid-1`).  It is extremely easy to make off-by-one errors in these calculations, which are notably absent altogether in the code using half-open ranges.
 
 In fact, did you even notice that there's a very serious bug in the code using closed ranges?  I'll leave it to you to find it.
 
-This same pattern can be used when splitting the range in any number of sub-ranges.  Consider the case of splitting into 3 sub-ranges:
+Note that because `[lo,mid)` does not contain `mid`, and `[mid,hi)` does, there is no need to adjust `mid` in either recursive call.  This same pattern can be used when splitting the range in any number of sub-ranges.  Consider the case of splitting into 3 sub-ranges:
 ```
 // Process [lo,hi) recursively in three parts
 process(A, lo, hi)
