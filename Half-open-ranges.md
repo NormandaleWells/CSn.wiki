@@ -1,30 +1,88 @@
-Half-open ranges allow you to treat loops consistently in languages that use 0-based arrays (which is every language in common use today).
+In this section, I hope to convince you that using half-open ranges is the most natural and least error-prone technique for working with sub-ranges of arrays.
+
+### Notation
+
+For our purposes, a range is generally a series of consecutive array elements.  There are three types of ranges:
+* A closed range, denoted `[lo,hi]`, includes both its endpoints.  For example, `[2,5]` is the set `{ 2, 3, 4, 5 }`.
+* An open range, denoted `(lo,hi)`, includes neither endpoint.  For example, `(2,5)` is the set `{ 3, 4 }`.
+* A half-open range, denoted `[lo,hi)` or `(lo,hi]`, which contains one endpoint but not the other.  For example, `[2,5)` is the set `{ 2, 3, 4 }`, and `(2,5]` is the set `{ 3, 4, 5 }`.
+
+### Usage
+
+In languages in which arrays begin at 0 (that is, nearly every language in common use today), it is almost always best to think in terms of half-open sub-ranges of the form `[lo,hi)`.  In fact, you're probably already used to doing this in the most common case.
 
 Consider the canonical loop for processing all the elements of an array:
 ```
 for (int i = 0; i < A.length; i++)
 ```
-Note that we do not do this:
+Note that we're effectively thinking in terms of the half-open range [0,A.length).  No one would ever use the equivalent closed range code:
 ```
-// No one does it this way
+// No sane programmer does this.
 for (int i = 0; i <= A.length-1; i++)
 ```
-However, many programmers (and programming texts) tend to process a portion of an array like this:
+However, many programmers (and programming texts) tend to process a sub-range of an array like this:
 ```
-// Process elements from lo to hi (inclusive)
+// Process elements in [lo,hi] (a closed range)
 for (int i = lo; i <= hi; i++)
 ```
-where `hi` is included in the range.  For some reason, when switching from processing a full array to processing a portion of an array, many programmers switch to defining a range so that the upper end is included; that is, form a half-open range to a closed range.
+For some reason, when switching from processing a full array to processing a portion of an array, many programmers switch to thinking in terms of closed ranges.
 
-Experience shows that this inconsistency is the cause of many off-by-one defects.  It is better to always treat array sub-ranges as half-open arrays.  This experience is reflected in, for example, the C++ standard library and Python's use of array sub-ranges.
-
-Let's introduce some notation here.  A half-open range - one which does not include the higher endpoint - is denoted by `[lo,hi)`.  The `[` indicates that the lower number is part of the range, and the `)` indicates that the upper end is not included.  A closed range - one that does include the upper bound - is denoted by `[a,b]`.
+Personal experience shows that this inconsistency is the cause of many off-by-one defects.  It is better to always treat array sub-ranges as half-open arrays.  This experience is reflected in, for example, the C++ standard library and Python's use of array sub-ranges.
 
 Consider the common case of splitting an array in half and processing the two halves separately.  Using a closed range, we get:
 ```
-// Process [lo,hi] in two parts
-integer mid = lo + (hi - lo) / 2
-process(lo, mid)
-process(mid+1, hi)
+// Process [lo,hi] recursively in two parts
+process(A, lo, hi)
+    // test for an empty or 1-element range
+    if (hi - lo + 1) <= 1
+        return
+    index mid = lo + (hi - lo) / 2
+    process(A, lo, mid-1)
+    process(A, mid, hi)
+    // combine results
 ```
+Now consider the same algorithm using half-open ranges:
+```
+// Process [lo,hi) recursively in two parts
+process(A, lo, hi)
+    // test for an empty or 1-element range
+    if (hi - lo) <= 1
+        return
+    index mid = lo + (hi - lo) / 2
+    process(A, lo, mid)
+    process(A, mid, hi)
+    // combine results
+```
+The important difference is that the half-open range code does not have to adjust the ranges by 1 when (1) calculating the length of the range (`hi - lo + 1`), and (2) making the recursive call (`mid-1`).  It is extremely easy to make off-by-one errors in these calculations, which are notably absent altogether in the code using half-open ranges.
 
+In fact, did you even notice that there's a very serious bug in the code using closed ranges?  I'll leave it to you to find it.
+
+This same pattern can be used when splitting the range in any number of sub-ranges.  Consider the case of splitting into 3 sub-ranges:
+```
+// Process [lo,hi) recursively in three parts
+process(A, lo, hi)
+    // test for an empty or 1-element range
+    if (hi - lo) <= 1
+        return
+    index mid1 = lo +  (hi - lo)      / 3
+    index mid2 = lo + ((hi - lo) * 2) / 3
+    process(A, lo,   mid1)
+    process(A, mid1, mid2)
+    process(A, mid2, hi)
+    // combine results
+```
+It's instructive to trace what happens when this code is called with 1-element, 2-element, and 3-element sub-ranges.
+
+### Other advantages
+
+There are other advantages to using half-open ranges.  Consider calculating the size of a closed range `[lo,hi]`:
+```
+    integer range_size = hi - lo + 1
+```
+Again, that `+ 1` is easy to forget.  For a half-open range `[lo,hi)`, on the other hand, we have the simpler
+```
+    integer range_size = hi - lo
+```
+Be aware, however, that `[2,2)` is an empty range; this does seem a bit counter-intuitive at first, but it's really no worse than the fact that the corresponding closed range would be `[2,1]`.
+
+Finally, using half-open ranges makes it much easier to state loop invariants, and do correctness arguments.  For a good example of this, see the [lower_bound()](lower_bound-algorithm) algorithm.
