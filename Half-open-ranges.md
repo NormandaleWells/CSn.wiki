@@ -7,6 +7,8 @@ For our purposes, a range is generally a series of consecutive array elements.  
 * An open range, denoted `(lo,hi)`, includes neither endpoint.  For example, `(2,5)` is the set `{ 3, 4 }`.
 * A half-open range, denoted `[lo,hi)` or `(lo,hi]`, which contains one endpoint but not the other.  For example, `[2,5)` is the set `{ 2, 3, 4 }`, and `(2,5]` is the set `{ 3, 4, 5 }`.
 
+Note that some texts will refer to closed ranges as "symmetric" ranges, and half-open ranges as "asymmetric".
+
 ### Usage
 
 In languages in which arrays begin at 0 (that is, nearly every language in common use today), it is almost always best to think in terms of half-open sub-ranges of the form `[lo,hi)`.  In fact, you're probably already used to doing this in the most common case.
@@ -86,3 +88,19 @@ Again, that `+ 1` is easy to forget.  For a half-open range `[lo,hi)`, on the ot
 Be aware, however, that `[2,2)` is an empty range; this does seem a bit counter-intuitive at first, but it's really no worse than the fact that the corresponding closed range would be `[2,1]`.
 
 Finally, using half-open ranges makes it much easier to state loop invariants, and do correctness arguments.  For a good example of this, see the [lower_bound()](lower_bound-algorithm) algorithm.
+
+### Language support
+
+C++ and Python, in particular, use half-open ranges extensively.
+
+The C++ Standard Template Library algorithms use half-open ranges exclusively.  Every algorithm works on a sub-range of a collection specified by a pair of iterators (generally called `begin` and `end`), the first of which specifies the first element to process, and the second is one past the last item to process.  Most algorithms look like this:
+```
+some_algorithm(iter begin, iter end)
+    iter i = begin;
+    while i != end
+        process element referenced by i
+        i++
+```
+The Python language uses ranges extensively.  There is a `range` function which generates a range of integers, specified as a half-open range.  For example, `range(2,5)` generates the range `[2,5) = { 2, 3, 4 }`.  With a single argument, `range` produces a rage starting at 0; `range(3)` generates the range `[0,3) = { 0, 1, 2 }`.
+
+Python also has a notation for splicing a list (what Python calls an array) that generates a half-open sub-range of the list.  `my_list[2:5]` is a sub-range of `my_list` consisting of elements `my_list[2]`, `my_list[3]`, and `my_list[4]`.
