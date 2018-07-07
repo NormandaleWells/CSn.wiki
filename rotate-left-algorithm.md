@@ -1,6 +1,6 @@
 ## rotate_left(A)
 
-`rotate_left` rotates the entire array one position to the left.  That is, `A[1]` is copied to `A[0]`, `A[2]` is copied to `A[1]`, etc.  `A[0]` is copied to `A[A.length-1]`.
+`rotate_left` rotates the entire array `A` one position to the left.  That is, `A[1]` is copied to `A[0]`, `A[2]` is copied to `A[1]`, etc.  `A[0]` is copied to `A[A.length-1]`.
 ```
 rotate_left(A)
     A.type t = A[0]
