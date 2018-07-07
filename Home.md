@@ -19,13 +19,13 @@ Here is the breakdown of topics, by course.  Note that this is not a hard-and-fa
 
 ## CS1 (CSci 2001 at Normandale)
 * [Some basic algorithms](Basic-algorithms)
-* * find (linear search)
-* * count
-* * min element
-* * max element
-* * rotate left
-* * rotate right
-* * swap
+* * [find (linear search)](find-algorithm)
+* * [count](count-algorithm)
+* * [min element](min-element-algorithm)
+* * [max element](max-element-algorithm)
+* * [swap](swap-algorithm)
+* * [rotate left](rotate-left-algorithm)
+* * [rotate right](rotate-right-algorithm)
 * [Half-open ranges](Half-open-ranges)
 * * [Basic algorithms revisited](Basic-algorithms-subranges)
 * Algorithm correctness
