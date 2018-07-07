@@ -1,6 +1,6 @@
 ## rotate_right(A)
 
-`rotate_right` rotates the entire array one position to the right.  That is, `A[0]` is copied to `A[1]`, `A[1]` is copied to `A[2]`, etc.  `A[A.length-1]` is copied to `A[0]`.
+`rotate_right` rotates the entire array `A` one position to the right.  That is, `A[0]` is copied to `A[1]`, `A[1]` is copied to `A[2]`, etc.  `A[A.length-1]` is copied to `A[0]`.
 ```
 rotate_right(A)
     A.type t = A[A.length-1]
