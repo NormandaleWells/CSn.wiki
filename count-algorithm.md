@@ -10,3 +10,4 @@ index count(A, v)
             count = count + 1
     return count
 ```
+What should `count()` return if the array is empty?  How does this implementation handle that case?
