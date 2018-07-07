@@ -27,12 +27,12 @@ Here is the breakdown of topics, by course.  Note that this is not a hard-and-fa
 * * [rotate left](rotate-left-algorithm)
 * * [rotate right](rotate-right-algorithm)
 * [Half-open ranges](Half-open-ranges)
-* * [Basic algorithms revisited](Basic-algorithms-subranges)
+* * [Basic algorithms revisited](Basic-algorithms-with-subranges)
 * Algorithm correctness
 * * Preconditions and exceptions
 * * Postconditions and testing
 * * Invariants
-* * [Basic algorithms revisited](Basic-algorithms-correctness)
+* * [Basic algorithms revisited](Basic-algorithms-with-correctness-proofs)
 * * Upper/lower bound (binary search)
 * Simple sorts
 * * Selection sort
@@ -52,7 +52,7 @@ Here is the breakdown of topics, by course.  Note that this is not a hard-and-fa
 * * * Comparator
 * * * Iterator
 * * * Predicate
-* * * [Basic algorithms revisited](Basic-algorithms-generic)
+* * * [Basic algorithms revisited](Basic-algorithms-using-generics)
 * Linked lists
 * Some elementary ADTs
 * * Stack
