@@ -1,5 +1,5 @@
 ## `integer count(A, v)`
-`count` returns a count of the number of elements of `A` that match `v`.  `v` must be the same type of object as is stored in `A`.
+`count` returns a count of the number of elements of array `A` that match `v`.  `v` must be the same type of object as is stored in `A`.
 
 Here is the full pseudocode for `count`:
 ```
