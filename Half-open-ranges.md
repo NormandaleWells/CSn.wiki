@@ -1,4 +1,11 @@
-In this section, I hope to convince you that using half-open ranges is the most natural and least error-prone technique for working with sub-ranges of arrays.
+
+It is often useful to work with only a sub-range of an entire array.  For example, search algorithms often work by narrowing down the portion of an array in which the sought-for element can be found, and sort algorithms often work by splitting the array in pieces and sorting the pieces separately.  There are also times when over-allocate an array so can add items without reallocating and copying the array every time, and in that case we need to be able to deal with only the first N elements of the array.
+
+There are two basic ways of identifying an array sub-range: closed ranges, and half-open ranges.  A closed range is defined as all the elements starting some index `lo`, and running up to **and including** index `hi`.  A half-open range begins some at some index `lo`, and extends up to **but not including** `hi`.
+
+In this section, I hope to convince you that using half-open ranges is the most natural and least error-prone of the two techniques for working with sub-ranges of arrays.
+
+We will also [re-implement our basic algorithms](Basic-algorithms-subranges) so that they work with sub-ranges of arrays.
 
 ### Notation
 
