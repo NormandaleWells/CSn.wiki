@@ -3,7 +3,7 @@
 
 Here is the full pseudocode for `max_element`:
 ```
-index max_element(A, v)
+index max_element(A)
     if A.length = 0
         return invalid
     index max_index = 0
