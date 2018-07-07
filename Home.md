@@ -27,9 +27,12 @@ Here is the breakdown of topics, by course.  Note that this is not a hard-and-fa
 * * rotate right
 * * swap
 * [Half-open ranges](Half-open-ranges)
-* Preconditions and exceptions
-* Postconditions and testing
-* Invariants
+* * [Basic algorithms revisited](Basic-algorithms-subranges)
+* Algorithm correctness
+* * Preconditions and exceptions
+* * Postconditions and testing
+* * Invariants
+* * [Basic algorithms revisited](Basic-algorithms-correctness)
 * * Upper/lower bound (binary search)
 * Simple sorts
 * * Selection sort
@@ -43,12 +46,13 @@ Here is the breakdown of topics, by course.  Note that this is not a hard-and-fa
 * * Interface inheritance
 * Generics
 * * Generic functions
-* * Generic interfaces
+* * Generic interfaces and classes
 * * Special interfaces
 * * * Comparable
 * * * Comparator
 * * * Iterator
 * * * Predicate
+* * * [Basic algorithms revisited](Basic-algorithms-generic)
 * Linked lists
 * Some elementary ADTs
 * * Stack
